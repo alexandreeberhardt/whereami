@@ -1,0 +1,18 @@
+services:
+  wherami:
+    build: .
+    image: wherami:latest
+    container_name: wherami
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATA_DIR: /app/data
+    ports:
+      - "3000:3000"
+    volumes:
+      - wherami-data:/app/data
+
+volumes:
+  wherami-data:
+    name: wherami-data
