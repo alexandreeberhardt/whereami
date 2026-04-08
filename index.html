@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ou suis-je?</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="topbar" aria-label="Progression">
+        <div>
+          <p class="eyebrow">Dataset photos</p>
+          <h1>Ou suis-je?</h1>
+        </div>
+        <div class="score-card">
+          <span>Score</span>
+          <strong id="score">0</strong>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Statistiques de la partie">
+        <div>
+          <span>Manche</span>
+          <strong><span id="round">1</span>/<span id="round-limit">20</span></strong>
+        </div>
+        <div>
+          <span>Serie</span>
+          <strong id="streak">0</strong>
+        </div>
+        <div>
+          <span>Precision</span>
+          <strong id="accuracy">0%</strong>
+        </div>
+      </section>
+
+      <section class="photo-card">
+        <div class="image-frame">
+          <img id="city-image" alt="Image aleatoire du dataset photos" draggable="false">
+          <div class="loading" id="loading">Chargement...</div>
+        </div>
+        <div class="prompt">
+          <p id="feedback">Observe les indices visuels, puis choisis une ville.</p>
+          <button class="secondary" id="next-button" type="button" hidden>Image suivante</button>
+        </div>
+      </section>
+
+      <section class="choices" id="choices" aria-label="Etiquettes de villes"></section>
+
+      <section class="end-card" id="end-card" hidden>
+        <p class="eyebrow">Partie terminee</p>
+        <h2 id="final-title">Score final</h2>
+        <p class="final-copy" id="final-copy"></p>
+        <form class="score-form" id="score-form">
+          <label for="player-name">Pseudo</label>
+          <div>
+            <input id="player-name" name="player-name" type="text" maxlength="20" autocomplete="nickname" required>
+            <button id="save-score-button" type="submit">Enregistrer</button>
+          </div>
+          <p id="score-save-feedback" aria-live="polite"></p>
+        </form>
+        <button id="restart-button" type="button">Rejouer</button>
+      </section>
+
+      <section class="leaderboard-card" aria-label="Leaderboard permanent">
+        <div class="leaderboard-header">
+          <p class="eyebrow">Leaderboard</p>
+          <h2>Meilleurs scores</h2>
+        </div>
+        <ol id="leaderboard-list" class="leaderboard-list"></ol>
+        <p id="empty-leaderboard" class="empty-leaderboard">Aucun score enregistre.</p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
